@@ -636,7 +636,7 @@ module core #(
     assign dbg_commit_rd   = rf_waddr;
     assign dbg_commit_data = rf_wdata;
     assign dbg_flush       = flush_valid;
-    assign dbg_rf_we       = rf_we
+    assign dbg_rf_we       = rf_we;
  
     // performance counters (IPC = instr_count / cycle_count)
     always @(posedge clk or negedge reset_n) begin
