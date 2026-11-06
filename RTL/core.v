@@ -20,6 +20,8 @@ module core #(
     output wire [31:0] dbg_commit_data,
     output wire dbg_flush,
     output wire dbg_rf_we,
+    output wire dbg_br_commit,
+    output wire dbg_br_taken,
     output reg  [31:0] cycle_count,
     output reg  [31:0] instr_count
 );
@@ -637,6 +639,8 @@ module core #(
     assign dbg_commit_data = rf_wdata;
     assign dbg_flush       = flush_valid;
     assign dbg_rf_we       = rf_we;
+    assign dbg_br_commit = dbg_commit_valid & (head_type == 2'd2);
+    assign dbg_br_taken  = head_taken;
  
     // performance counters (IPC = instr_count / cycle_count)
     always @(posedge clk or negedge reset_n) begin
