@@ -1,0 +1,19 @@
+# expected a0 of every benchmark = bench/expected.txt + bench/expected_branchy.txt of the repository (values from the host-compiled C programs, not from the core)
+bubble     0x2f996487
+collatz    0x0020e27c
+crc32      0x05ea0edb
+divgcd     0x7a5ab11a
+fibrec     0x00370179
+fill       0xec695080
+fir5       0x54f4aa80
+ilp4       0x0012a800
+isort      0x29161488
+lsearch    0x9b89a285
+matmul     0x94012580
+matmul16   0x02c72c00
+modexp     0x6c3dfa65
+queens     0x00280227
+sieve      0x00ac03fd
+strsearch  0x37654b92
+vecadd     0xbb4c0ac0
+wordcount  0x0b031800
