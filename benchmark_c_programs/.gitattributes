@@ -1,0 +1,6 @@
+# keep LF line endings on Windows: bash cannot run scripts with CRLF ("\r: command not found")
+*.sh     text eol=lf
+*.S      text eol=lf
+*.ld     text eol=lf
+Makefile text eol=lf
+*.hex    text eol=lf

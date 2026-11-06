@@ -1,0 +1,6 @@
+bubble 0x2f996487
+sieve 0x00ac03fd
+crc32 0x05ea0edb
+fibrec 0x00370179
+matmul 0x94012580
+divgcd 0x7a5ab11a
