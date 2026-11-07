@@ -51,7 +51,9 @@ module div #(
     reg        neg_q, neg_r;                           // sign fix-ups
     reg        dz;                                     // divisor was zero
     reg [31:0] dvs;                                    // divisor (absolute value)
-    reg [32:0] rem_r;                                  // partial remainder (33 bits)
+    // The partial remainder uses 33 bits to preserve the extra carry bit
+    // generated during the left shift before comparison and subtraction.
+    reg [32:0] rem_r;
     reg [31:0] num;                                    // dividend bits still to shift out; collects quotient bits
     reg [7:0]  cnt;                                    // iteration cycles left
  
