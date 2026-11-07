@@ -12,6 +12,7 @@
 // Reset is active-low and asynchronous (same style as the lab files).
 // Priority when several things hit one register in the same cycle:
 //        reset  >  flush  >  rename  >  clear
+
 module rat (
     input  wire        clk,
     input  wire        reset_n,         // active-low, asynchronous reset
@@ -46,6 +47,7 @@ module rat (
     // Lookup (combinational, reads the registered state)
     // x0 always reads "not busy".
     // ------------------------------------------------------------------
+    
     assign rs1_busy = (rs1_idx != 5'd0) & busy[rs1_idx];
     assign rs1_tag  = tag_q[rs1_idx];
  
@@ -55,6 +57,7 @@ module rat (
     // ------------------------------------------------------------------
     // Update
     // ------------------------------------------------------------------
+    
     always @(posedge clk or negedge reset_n) begin
         if (!reset_n) begin
             // reset: nothing is renamed
