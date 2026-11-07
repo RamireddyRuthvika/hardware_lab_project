@@ -26,6 +26,7 @@ module tb_rat;
             end
         end
     endtask
+    
     task idle; begin rat_wr_en=0; rat_clr_en=0; flush_valid=0; end endtask
     task rename(input [4:0] rd, input [3:0] t);
         begin @(negedge clk); rat_wr_en=1; rat_wr_rd=rd; rat_wr_tag=t; @(negedge clk); idle; end
