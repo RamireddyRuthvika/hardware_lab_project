@@ -26,6 +26,7 @@ module tb_commit;
         begin head_valid=v; head_tag=tag; head_type=ty; head_rd=rd; head_value=val;
               head_target=tgt; head_taken=tk; head_exc=ex; #1; end
     endtask
+    
     // "nothing happens" check: every action output low
     task quiet(input [255:0] name);
         begin chk(!rf_we && !rat_clr_en && !st_commit && !flush_valid && !core_halt && !dbg_commit_valid, name); end
