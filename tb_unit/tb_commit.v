@@ -1,5 +1,6 @@
 // tb_commit.v - self-checking testbench for commit.v (combinational: drive, wait, check)
 // run: iverilog -g2005 -o sim tb_commit.v commit.v && vvp sim
+
 `timescale 1ns/1ps
 module tb_commit;
     reg head_valid = 0; reg [3:0] head_tag = 0; reg [1:0] head_type = 0; reg [4:0] head_rd = 0;
