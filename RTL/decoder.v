@@ -59,7 +59,8 @@ module decoder (
     // ------------------------------------------------------------------------------------
     // TODO 1 (medium): imm_s, imm_b, imm_j. Same bit assembly as in IF_ID.v. Every one must
     //                  come out exactly 32 bits wide; instr[31] is the sign bit of all of them;
-    //                  B and J immediates have bit 0 = 0 (they are multiples of 2).
+    //                  B and J immediates have bit 0 = 0 (they are multiples of 2). 
+    // based on the opcode it select correct multiplexer
     // ------------------------------------------------------------------------------------
     wire [31:0] imm_s = {{20{instr[31]}}, instr[31:25], instr[11:7]};
     wire [31:0] imm_b = {{20{instr[31]}}, instr[7], instr[30:25], instr[11:8], 1'b0};
@@ -94,12 +95,12 @@ module decoder (
     //     * register operations with funct3 = ADD (SUB) or SR (SRA)
     //     * immediate operations with funct3 = SR (SRAI)
     //   NOT for ADDI (instr[30] is then an immediate bit: addi x1,x1,0x400), and NOT for any
-    //   other funct3. Constants ADD and SR are in opcode.vh.
+    //   other funct3. Constants ADD and SR are in opcode.vh. multiply detection and sub and sra dectection
     // ------------------------------------------------------------------------------------
     wire is_m = (opc == ARITHR) && (f7 == 7'b0000001);
     wire alt  = instr[30] && ( ((opc == ARITHR) && (f3 == ADD || f3 == SR)) || ((opc == ARITHI) && (f3 == SR)) );
  
-    // ---- ILLEGAL ----
+    // ---- ILLEGAL ----whether an instruction belongs to the supported instruction set
     reg bad;
     always @(*) begin
         case (opc)
@@ -125,7 +126,8 @@ module decoder (
     end
     assign illegal = bad;
  
-    // ---- FUNCTIONAL-UNIT CLASS ----
+    // ---- FUNCTIONAL-UNIT CLASS ----which execution unit should receive the instruction 
+    //the most significant func3 determines the group
     reg [2:0] fu_r;
     always @(*) begin
         case (opc)
@@ -150,7 +152,7 @@ module decoder (
     // ------------------------------------------------------------------------------------
     assign fu_class = bad ? FU_JUMP : fu_r;
  
-    // ---- OPERATION CODE ----
+    // ---- OPERATION CODE ----creates a 5 bit operation code tells the excetution unit which operation to perform
     reg [4:0] op_r;
     always @(*) begin
         case (opc)
