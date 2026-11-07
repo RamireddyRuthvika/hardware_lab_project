@@ -9,6 +9,9 @@
 //              (1 cycle to load the operands, 32/K iteration cycles, the last of which writes the output register)
 //   K = 1 -> 33 cycles, K = 2 -> 17, K = 4 -> 9, K = 8 -> 5.   K must divide 32.  Larger K = shorter latency
 //   but a longer combinational path; pick it from the Fmax report.
+// Performs K restoring division iterations in parallel within one clock cycle.
+// Each iteration shifts in one dividend bit, compares the partial remainder
+// with the divisor, and conditionally subtracts it to generate a quotient bit.
 //
 // RISC-V corner cases (no traps):
 //   x / 0  : DIV, DIVU -> all ones (-1)         x % 0 : REM, REMU -> x
