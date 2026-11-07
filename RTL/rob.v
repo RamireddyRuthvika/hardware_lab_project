@@ -13,6 +13,7 @@
 //          3 NONE   : no architectural effect
 //
 // Reset is active-low and asynchronous. Priority: reset > flush > normal operation.
+
 module rob (
     input  wire        clk,
     input  wire        reset_n,
@@ -82,6 +83,7 @@ module rob (
     // ------------------------------------------------------------------
     // Outputs
     // ------------------------------------------------------------------
+    
     assign rob_tail_tag = tail;
     assign rob_full     = full;
  
@@ -103,6 +105,7 @@ module rob (
     // ------------------------------------------------------------------
     // Control state: pointers and the one-bit-per-entry flags
     // ------------------------------------------------------------------
+    
     always @(posedge clk or negedge reset_n) begin
         if (!reset_n) begin
             head  <= 4'd0;  tail  <= 4'd0;
