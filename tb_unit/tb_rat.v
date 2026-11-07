@@ -1,5 +1,6 @@
 // tb_rat.v - self-checking testbench for rat.v
 // run: iverilog -g2005 -o sim tb_rat.v rat.v && vvp sim
+
 `timescale 1ns/1ps
 module tb_rat;
     reg clk = 0, reset_n = 0, flush_valid = 0;
