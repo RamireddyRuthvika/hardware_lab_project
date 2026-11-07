@@ -12,6 +12,7 @@
 // This module owns NO state. Registers and memory are changed by regfile.v / lsq.v,
 // commit only gives the orders.
 
+
 module commit (
     // from rob (head of the buffer)
     input  wire        head_valid,       // head exists AND is ready to retire
