@@ -1,5 +1,6 @@
 // tb_rob.v - self-checking testbench for rob.v
 // run: iverilog -g2005 -o sim tb_rob.v rob.v && vvp sim
+
 `timescale 1ns/1ps
 module tb_rob;
     reg clk = 0, reset_n = 0, flush_valid = 0;
