@@ -11,6 +11,7 @@
 //
 // This module owns NO state. Registers and memory are changed by regfile.v / lsq.v,
 // commit only gives the orders.
+
 module commit (
     // from rob (head of the buffer)
     input  wire        head_valid,       // head exists AND is ready to retire
@@ -94,6 +95,7 @@ module commit (
     //   rat_clr_tag, so a younger rename of the same register is not lost. What must
     //   you send as the tag so that check works?
     // ------------------------------------------------------------------
+  
     assign rat_clr_en  = ok & is_reg;
     assign rat_clr_rd  = head_rd;
     assign rat_clr_tag = head_tag;
