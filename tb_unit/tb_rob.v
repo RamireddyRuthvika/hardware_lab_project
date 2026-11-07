@@ -32,6 +32,7 @@ module tb_rob;
         begin checks = checks + 1;
             if (!cond) begin errors = errors + 1; $display("FAIL %0s (t=%0t)", name, $time); end end
     endtask
+    
     // one operation per call; the signals are applied for exactly one clock edge
     task alloc(input [1:0] ty, input [4:0] rd, input [31:0] val, input rdy, input [31:0] tgt, input exc);
         begin @(negedge clk); rob_alloc=1; alloc_type=ty; alloc_rd=rd; alloc_value=val;
