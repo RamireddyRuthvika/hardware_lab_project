@@ -59,7 +59,7 @@ module ifetch #(
     output wire        iq_full               // 4 entries inside (debug only)
 );
  
-    // ---- state (written for you) ----
+   
     reg [31:0] pc;                           // address presented to imem this cycle
     reg [31:0] pc_d;                         // pc of the instruction arriving on imem_rdata
     reg        valid_d;                      // ... and "that fetch was real, not thrown away"
