@@ -14,6 +14,7 @@
 //
 // Reset is active-low and asynchronous. Priority: reset > flush > normal operation.
 
+
 module rob (
     input  wire        clk,
     input  wire        reset_n,
@@ -143,6 +144,7 @@ module rob (
     // ------------------------------------------------------------------
     // Data fields (no reset)
     // ------------------------------------------------------------------
+    
     always @(posedge clk) begin
         if (alloc_ok) begin
             e_type[tail]   <= alloc_type;
