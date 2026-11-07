@@ -251,10 +251,10 @@ module ifetch #(
  
     // ---- QUEUE HEAD (to id_stage) ----
     assign iq_instr = q_instr[rd_ptr];
-    // ------------------------------------------------------------------------------------
+   
     // TODO 9 (easy): iq_pc, iq_exc (same idea as iq_instr), iq_valid (queue not empty),
     //                iq_full (queue completely full)
-    // ------------------------------------------------------------------------------------
+   
     assign iq_pc    = q_pc[rd_ptr];
     assign iq_exc   = q_exc[rd_ptr];
     assign iq_pre   = (FAST != 0) & q_pre[rd_ptr];
